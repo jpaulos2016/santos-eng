@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mendes Engenharia — Elétrica Industrial, Eletrônica &amp; Automação</title>
+    <meta
+      name="description"
+      content="Portfólio profissional, showcase de projetos e vitrine de cursos nas áreas de Elétrica Industrial, Eletrônica Industrial, Automação (CLP/IHM) e Manutenção Elétrica."
+    />
+    <meta property="og:title" content="Mendes Engenharia — Portfólio &amp; Cursos Industriais" />
+    <meta
+      property="og:description"
+      content="Portfólio profissional, showcase de projetos e vitrine de cursos nas áreas de Elétrica Industrial, Eletrônica Industrial, Automação (CLP/IHM) e Manutenção Elétrica."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b1120" />
+
+    <!-- Google Fonts: Inter (leitura) + JetBrains Mono (detalhes técnicos e métricas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN (sem necessidade de Node.js/npm para GitHub Pages) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              graphite: {
+                950: '#070b14',
+                900: '#0b1120',
+                850: '#0f172a',
+                800: '#162036',
+                700: '#1e293b',
+              },
+              cyanElectric: {
+                400: '#22d3ee',
+                500: '#06b6d4',
+                600: '#0891b2',
+              },
+              amberIndustrial: {
+                400: '#fbbf24',
+                500: '#f59e0b',
+                600: '#d97706',
+              },
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      body {
+        background-color: #0b1120;
+        color: #e2e8f0;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        letter-spacing: 0.008em;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Grade sutil de planta técnica industrial para fundo */
+      .tech-grid {
+        background-image:
+          linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      /* Glassmorphism refinado para header e controles */
+      .glass-header {
+        background-color: rgba(11, 17, 32, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      }
+
+      /* Números tabulares para métricas, códigos e especificações */
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Contenção de títulos para evitar linhas órfãs */
+      .text-balance {
+        text-wrap: balance;
+      }
+
+      /* Link de navegação com sublinhado suave */
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 2px;
+        background-color: #06b6d4;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .nav-link:hover::after,
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      /* Animações suaves de entrada ao rolar (somente transform/opacity) */
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Transição de filtro nos cards */
+      .project-card {
+        transition:
+          transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 200ms ease,
+          opacity 240ms ease;
+      }
+      .project-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(6, 182, 212, 0.45);
+      }
+
+      /* Estado do modal */
+      #project-modal {
+        transition: opacity 200ms ease;
+      }
+      #project-modal .modal-panel {
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+      }
+      #project-modal.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #project-modal.is-open .modal-panel {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      /* Foco acessível em teclado */
+      :focus-visible {
+        outline: 2px solid #06b6d4;
+        outline-offset: 2px;
+      }
+
+      /* Fallback estilizado para qualquer imagem que falhar offline */
+      .img-fallback {
+        background:
+          radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.16), transparent 45%),
+          radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.12), transparent 45%),
+          linear-gradient(135deg, #0f172a 0%, #0b1120 100%);
+      }
+
+      /* Scrollbar discreta */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b1120;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .reveal,
+        .project-card,
+        .nav-link::after,
+        #project-modal,
+        #project-modal .modal-panel {
+          transition: none !important;
+          animation: none !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-graphite-900 text-slate-200 selection:bg-cyanElectric-500/30 selection:text-cyanElectric-400">
+    <!--
+      ========================================================================
+      CONFIGURAÇÃO RÁPIDA (EDITE SEUS DADOS AQUI E NO BLOCO <script> AO FINAL)
+      ------------------------------------------------------------------------
+      - Nome profissional / marca: Mendes Engenharia (Eng. Eduardo Santos)
+      - WhatsApp, E-mail, LinkedIn e GitHub: procure por "CONFIG" no final do arquivo.
+      - Novos Projetos: procure por "COMO ADICIONAR UM NOVO PROJETO" no <script>.
+      - Novos Cursos: procure por "COMO ADICIONAR UM NOVO CURSO" no HTML abaixo.
+      ========================================================================
+    -->
+
+    <!-- ===================================================================== -->
+    <!-- 1. HEADER / NAVBAR FIXO (3 zonas limpas com efeito glassmorphism)     -->
+    <!-- ===================================================================== -->
+    <header class="glass-header fixed top-0 left-0 right-0 z-40">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <!-- Zona 1: Marca (elemento único em linha) -->
+        <a
+          href="#inicio"
+          class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
+          aria-label="Santos.Eng — Início"
+        >
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-md border border-cyanElectric-500/40 bg-cyanElectric-500/10 text-cyanElectric-400"
+            aria-hidden="true"
+          >
+            <i data-lucide="zap" class="h-4 w-4"></i>
+          </span>
+          <span>Santos<span class="text-cyanElectric-400">.</span>Eng</span>
+        </a>
+
+        <!-- Zona 2: Links rápidos de navegação (desktop) -->
+        <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#inicio" class="nav-link hover:text-white transition-colors whitespace-nowrap shrink-0">Início</a>
+          <a href="#especialidades" class="nav-link hover:text-white transition-colors whitespace-nowrap shrink-0">Especialidades</a>
+          <a href="#projetos" class="nav-link hover:text-white transition-colors whitespace-nowrap shrink-0">Projetos</a>
+          <a href="#cursos" class="nav-link hover:text-white transition-colors whitespace-nowrap shrink-0">Cursos</a>
+          <a href="#contato" class="nav-link hover:text-white transition-colors whitespace-nowrap shrink-0">Contato</a>
+        </nav>
+
+        <!-- Zona 3: Ação principal + botão mobile -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="#contato"
+            class="hidden sm:inline-flex items-center justify-center gap-2 rounded-lg bg-cyanElectric-500 px-4 py-2 text-sm font-semibold text-graphite-950 transition-colors hover:bg-cyanElectric-400 whitespace-nowrap shrink-0"
+          >
+            Orçamento / Contato
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-700/80 bg-graphite-850 text-slate-200 transition-colors hover:border-cyanElectric-500/60 hover:text-white md:hidden"
+          >
+            <i data-lucide="menu" class="h-5 w-5" id="menu-icon-open"></i>
+            <i data-lucide="x" class="h-5 w-5 hidden" id="menu-icon-close"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile deslizante -->
+      <nav
+        id="mobile-menu"
+        aria-label="Navegação móvel"
+        class="hidden border-t border-slate-800 bg-graphite-900/95 px-4 pb-5 pt-3 md:hidden"
+      >
+        <div class="flex flex-col space-y-1">
+          <a href="#inicio" class="mobile-nav-link rounded-md px-3 py-3 text-sm font-medium text-slate-200 hover:bg-graphite-800 hover:text-cyanElectric-400">Início</a>
+          <a href="#especialidades" class="mobile-nav-link rounded-md px-3 py-3 text-sm font-medium text-slate-200 hover:bg-graphite-800 hover:text-cyanElectric-400">Especialidades</a>
+          <a href="#projetos" class="mobile-nav-link rounded-md px-3 py-3 text-sm font-medium text-slate-200 hover:bg-graphite-800 hover:text-cyanElectric-400">Projetos</a>
+          <a href="#cursos" class="mobile-nav-link rounded-md px-3 py-3 text-sm font-medium text-slate-200 hover:bg-graphite-800 hover:text-cyanElectric-400">Cursos</a>
+          <a href="#contato" class="mobile-nav-link rounded-md px-3 py-3 text-sm font-medium text-slate-200 hover:bg-graphite-800 hover:text-cyanElectric-400">Contato</a>
+          <a
+            href="#contato"
+            class="mobile-nav-link mt-2 inline-flex items-center justify-center rounded-lg bg-cyanElectric-500 px-4 py-3 text-sm font-semibold text-graphite-950"
+          >
+            Orçamento / Contato
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- =================================================================== -->
+      <!-- 2. HERO SECTION (Fundo industrial em alta resolução + scrim escuro) -->
+      <!-- =================================================================== -->
+      <section id="inicio" class="relative flex min-h-[92vh] flex-col justify-between overflow-hidden pt-16">
+        <!-- Imagem real de fundo + overlay escuro para alto contraste -->
+        <div class="absolute inset-0 z-0 img-fallback">
+          <img
+            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=85"
+            alt="Engenheiro trabalhando em ambiente de automação e linha industrial"
+            referrerpolicy="no-referrer"
+            class="h-full w-full object-cover object-center opacity-45"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-b from-graphite-900/90 via-graphite-900/80 to-graphite-900"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-graphite-900 via-graphite-900/75 to-transparent"></div>
+          <div class="tech-grid absolute inset-0 opacity-60"></div>
+        </div>
+
+        <!-- Conteúdo principal do Hero -->
+        <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+          <div class="max-w-3xl">
+            <p class="font-mono text-xs font-medium tracking-wide text-amberIndustrial-400 sm:text-sm">
+              Eng. Eduardo Santos · Paulínia, SP · Projetos Industriais
+            </p>
+
+            <h1 class="text-balance mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Engenharia Elétrica Industrial, Eletrônica e Automação com rigor de planta.
+            </h1>
+
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Desenvolvimento de quadros de comando e QGBT, diagnóstico e reparo de placas em bancada,
+              programação de CLPs/IHMs e capacitação prática para equipes técnicas conforme as normas
+              vigentes.
+            </p>
+
+            <div class="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                href="#projetos"
+                class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-cyanElectric-500 px-6 py-3 text-sm font-semibold text-graphite-950 transition-colors hover:bg-cyanElectric-400 whitespace-nowrap"
+              >
+                <span>Ver Projetos</span>
+                <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+              </a>
+              <a
+                href="#cursos"
+                class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-slate-600 bg-graphite-850/70 px-6 py-3 text-sm font-semibold text-slate-100 transition-colors hover:border-amberIndustrial-400/80 hover:text-amberIndustrial-400 whitespace-nowrap"
+              >
+                <span>Explorar Cursos</span>
+                <i data-lucide="book-open" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Faixa de estatísticas em linha completa na base do Hero -->
+        <div class="relative z-10 border-y border-slate-800/90 bg-graphite-850/75 backdrop-blur-sm">
+          <div class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-slate-800/90 px-4 sm:px-6 lg:grid-cols-4 lg:divide-y-0 lg:px-8">
+            <div class="py-6 pr-4 lg:px-6 lg:first:pl-0">
+              <div class="font-mono text-2xl font-bold text-white tabular-nums sm:text-3xl">
+                +85<span class="text-cyanElectric-400">.</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">Projetos entregues em indústrias</p>
+            </div>
+
+            <div class="py-6 pl-4 lg:px-6">
+              <div class="font-mono text-2xl font-bold text-white tabular-nums sm:text-3xl">
+                NR-10 <span class="text-slate-600">/</span> 5410
+              </div>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">Conformidade NBR 5410 e NR-12</p>
+            </div>
+
+            <div class="py-6 pr-4 lg:px-6">
+              <div class="font-mono text-2xl font-bold text-white tabular-nums sm:text-3xl">
+                24/7
+              </div>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">Suporte industrial e diagnóstico</p>
+            </div>
+
+            <div class="py-6 pl-4 lg:px-6 lg:last:pr-0">
+              <div class="font-mono text-2xl font-bold text-amberIndustrial-400 tabular-nums sm:text-3xl">
+                +420
+              </div>
+              <p class="mt-1 text-xs text-slate-400 sm:text-sm">Profissionais treinados em bancada</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 3. ESPECIALIDADES / ÁREAS DE ATUAÇÃO                                -->
+      <!-- =================================================================== -->
+      <section id="especialidades" class="bg-graphite-900 py-20 lg:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal flex flex-col justify-between gap-6 border-b border-slate-800 pb-8 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono text-xs font-medium text-cyanElectric-400">Áreas de Atuação</p>
+              <h2 class="text-balance mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Especialidades técnicas do projeto elétrico à automação em chão de fábrica.
+              </h2>
+            </div>
+            <p class="max-w-md text-sm leading-relaxed text-slate-400">
+              Atendimento integrado para linhas de produção, subestações industriais, retrofit de
+              máquinas e laboratórios de eletrônica de potência.
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-6 md:grid-cols-2">
+            <!-- Card 01: Projetos Elétricos Industriais -->
+            <article class="reveal group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-graphite-850 transition-colors hover:border-cyanElectric-500/40">
+              <div class="relative h-52 overflow-hidden img-fallback">
+                <img
+                  src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80"
+                  alt="Engenharia e desenvolvimento de projetos elétricos e diagramas industriais"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-graphite-850/40 to-transparent"></div>
+                <div class="absolute bottom-4 left-5 flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-cyanElectric-500/40 bg-graphite-900/90 text-cyanElectric-400">
+                    <i data-lucide="layout-grid" class="h-5 w-5"></i>
+                  </span>
+                  <span class="font-mono text-xs font-medium text-slate-200 tabular-nums">01. Elétrica Industrial</span>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-xl font-semibold text-white">Projetos Elétricos Industriais</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  Elaboração e montagem de quadros de comando, QGBT e CCMs com dimensionamento
+                  térmico, seletividade de proteção e diagramas unifilares e multifilares em CAD/EPLAN.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-slate-400">
+                  <span>Quadros QGBT</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Dimensionamento</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Diagramas EPLAN</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>NR-10 / NBR 5410</span>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/80">
+                  <button
+                    type="button"
+                    data-jump-filter="Elétrica Industrial"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-cyanElectric-400 transition-colors hover:text-cyanElectric-300"
+                  >
+                    <span>Ver projetos desta área</span>
+                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 02: Manutenção Elétrica Industrial -->
+            <article class="reveal group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-graphite-850 transition-colors hover:border-amberIndustrial-500/40">
+              <div class="relative h-52 overflow-hidden img-fallback">
+                <img
+                  src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80"
+                  alt="Técnico realizando manutenção elétrica e inspeção industrial com equipamentos de medição"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-graphite-850/40 to-transparent"></div>
+                <div class="absolute bottom-4 left-5 flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-amberIndustrial-500/40 bg-graphite-900/90 text-amberIndustrial-400">
+                    <i data-lucide="wrench" class="h-5 w-5"></i>
+                  </span>
+                  <span class="font-mono text-xs font-medium text-slate-200 tabular-nums">02. Manutenção</span>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-xl font-semibold text-white">Manutenção Elétrica Industrial</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  Estratégias de manutenção preventiva, preditiva e corretiva para reduzir paradas
+                  não programadas. Diagnóstico de falhas em motores, partidas, barramentos e painéis.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-slate-400">
+                  <span>Preventiva e preditiva</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Termografia</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Análise de energia</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Laudos</span>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/80">
+                  <button
+                    type="button"
+                    data-jump-filter="Manutenção"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-amberIndustrial-400 transition-colors hover:text-amberIndustrial-300"
+                  >
+                    <span>Ver projetos desta área</span>
+                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 03: Eletrônica Industrial & Bancada -->
+            <article class="reveal group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-graphite-850 transition-colors hover:border-cyanElectric-500/40">
+              <div class="relative h-52 overflow-hidden img-fallback">
+                <img
+                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
+                  alt="Placa de circuito eletrônico industrial em alta resolução para diagnóstico e reparo"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-graphite-850/40 to-transparent"></div>
+                <div class="absolute bottom-4 left-5 flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-cyanElectric-500/40 bg-graphite-900/90 text-cyanElectric-400">
+                    <i data-lucide="cpu" class="h-5 w-5"></i>
+                  </span>
+                  <span class="font-mono text-xs font-medium text-slate-200 tabular-nums">03. Eletrônica</span>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-xl font-semibold text-white">Eletrônica Industrial &amp; Bancada</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  Diagnóstico com osciloscópio e reparo em nível de componente de placas de controle,
+                  inversores de frequência, soft-starters, servo-drives e fontes chaveadas industriais.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-slate-400">
+                  <span>Reparo de placas SMD/THT</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Inversores</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Fontes chaveadas</span>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/80">
+                  <button
+                    type="button"
+                    data-jump-filter="Eletrônica"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-cyanElectric-400 transition-colors hover:text-cyanElectric-300"
+                  >
+                    <span>Ver projetos desta área</span>
+                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 04: Automação & CLPs -->
+            <article class="reveal group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-graphite-850 transition-colors hover:border-amberIndustrial-500/40">
+              <div class="relative h-52 overflow-hidden img-fallback">
+                <img
+                  src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1200&q=80"
+                  alt="Linha de manufatura automatizada com controle industrial e robótica"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-graphite-850/40 to-transparent"></div>
+                <div class="absolute bottom-4 left-5 flex items-center gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-lg border border-amberIndustrial-500/40 bg-graphite-900/90 text-amberIndustrial-400">
+                    <i data-lucide="workflow" class="h-5 w-5"></i>
+                  </span>
+                  <span class="font-mono text-xs font-medium text-slate-200 tabular-nums">04. CLP &amp; Automação</span>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-xl font-semibold text-white">Automação &amp; CLPs</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  Desenvolvimento de lógica em Ladder, FBD e Texto Estruturado, interfaces IHM
+                  intuitivas, integração de redes industriais e parametrização de sensores e encoders.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-slate-400">
+                  <span>Ladder / SCL</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>IHM Touchscreen</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Profinet / Modbus</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Sensores</span>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-800/80">
+                  <button
+                    type="button"
+                    data-jump-filter="CLP & Automação"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-amberIndustrial-400 transition-colors hover:text-amberIndustrial-300"
+                  >
+                    <span>Ver projetos desta área</span>
+                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 4. PORTFÓLIO DE PROJETOS (Interativo com Filtro JS + Modal)         -->
+      <!-- =================================================================== -->
+      <section id="projetos" class="border-y border-slate-800/80 bg-graphite-850/40 py-20 lg:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono text-xs font-medium text-cyanElectric-400">Portfólio Selecionado</p>
+              <h2 class="text-balance mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Projetos executados e casos técnicos
+              </h2>
+            </div>
+            <p id="projects-count" class="font-mono text-xs text-slate-400 tabular-nums">
+              Exibindo 6 projetos
+            </p>
+          </div>
+
+          <!-- Botões de filtro por categoria (controles interativos funcionais) -->
+          <div
+            role="tablist"
+            aria-label="Filtrar projetos por categoria"
+            class="mt-8 flex flex-wrap items-center gap-2"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-filter="Todos"
+              class="filter-btn min-h-[40px] rounded-lg border border-cyanElectric-500 bg-cyanElectric-500 px-4 py-2 text-xs font-semibold text-graphite-950 transition-colors whitespace-nowrap sm:text-sm"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="Elétrica Industrial"
+              class="filter-btn min-h-[40px] rounded-lg border border-slate-700 bg-graphite-850 px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyanElectric-500/60 hover:text-white whitespace-nowrap sm:text-sm"
+            >
+              Elétrica Industrial
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="Eletrônica"
+              class="filter-btn min-h-[40px] rounded-lg border border-slate-700 bg-graphite-850 px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyanElectric-500/60 hover:text-white whitespace-nowrap sm:text-sm"
+            >
+              Eletrônica
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="CLP & Automação"
+              class="filter-btn min-h-[40px] rounded-lg border border-slate-700 bg-graphite-850 px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyanElectric-500/60 hover:text-white whitespace-nowrap sm:text-sm"
+            >
+              CLP &amp; Automação
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-filter="Manutenção"
+              class="filter-btn min-h-[40px] rounded-lg border border-slate-700 bg-graphite-850 px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyanElectric-500/60 hover:text-white whitespace-nowrap sm:text-sm"
+            >
+              Manutenção
+            </button>
+          </div>
+
+          <!--
+            ======================================================================
+            COMO ADICIONAR NOVOS PROJETOS (LEIA ESTE COMENTÁRIO!)
+            ----------------------------------------------------------------------
+            Para adicionar um novo projeto ao portfólio de forma rápida, vá até o
+            final deste arquivo index.html na tag <script> e localize o array:
+            `const PROJECTS = [ ... ];`
+
+            Copie o bloco abaixo, cole antes do fechamento `];` do array PROJECTS
+            e altere os textos e a URL da imagem. O filtro e o modal funcionarão
+            automaticamente!
+
+            {
+              id: 'proj-07',
+              category: 'CLP & Automação', // Use: 'Elétrica Industrial', 'Eletrônica', 'CLP & Automação' ou 'Manutenção'
+              year: '2026',
+              client: 'Indústria XYZ',
+              title: 'Título do Seu Novo Projeto',
+              summary: 'Resumo direto em até 2 linhas sobre o escopo executado.',
+              image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+              imageAlt: 'Descrição acessível da foto do projeto',
+              tags: ['CLP S7-1200', 'IHM 7"', 'Profinet'],
+              description: 'Descrição técnica completa exibida dentro do modal de detalhes.',
+              equipment: [
+                'CLP Siemens S7-1200 CPU 1214C',
+                'IHM KTP700 Basic',
+                'Inversor WEG CFW500'
+              ],
+              results: [
+                'Redução de 22% no tempo de ciclo da máquina',
+                'Eliminação de falhas recorrentes de leitura de sensor'
+              ]
+            },
+            ======================================================================
+          -->
+          <div id="projects-grid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Os cards de projeto são renderizados dinamicamente pelo JavaScript a partir de const PROJECTS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 5. CURSOS & TREINAMENTOS PRÁTICOS                                   -->
+      <!-- =================================================================== -->
+      <section id="cursos" class="bg-graphite-900 py-20 lg:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal flex flex-col justify-between gap-6 border-b border-slate-800 pb-8 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono text-xs font-medium text-amberIndustrial-400">Capacitação Técnica</p>
+              <h2 class="text-balance mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Cursos &amp; treinamentos com foco em bancada e realidade industrial.
+              </h2>
+            </div>
+            <p class="max-w-md text-sm leading-relaxed text-slate-400">
+              Turmas abertas e treinamentos In-Company adaptados ao parque de máquinas da sua
+              empresa, com material didático técnico e certificado.
+            </p>
+          </div>
+
+          <!--
+            ======================================================================
+            COMO ADICIONAR UM NOVO CURSO (COPIE E COLE O BLOCO <article> ABAIXO)
+            ----------------------------------------------------------------------
+            Para incluir um novo curso na vitrine, copie um bloco <article>...</article>
+            inteiro dentro de <div id="courses-grid">, cole logo abaixo do último
+            card e atualize: src da imagem, título, carga horária, nível, resumo,
+            lista de módulos e o atributo data-course-title no botão de inscrição.
+            ======================================================================
+          -->
+          <div id="courses-grid" class="mt-12 grid gap-6 lg:grid-cols-3">
+            <!-- Curso 1 -->
+            <article class="reveal group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-graphite-850 transition-colors hover:border-cyanElectric-500/45">
+              <div class="relative h-52 overflow-hidden img-fallback">
+                <img
+                  src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80"
+                  alt="Sala de aula técnica e treinamento prático em comandos elétricos industriais"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-graphite-850/30 to-transparent"></div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-amberIndustrial-400 tabular-nums">
+                  <span>40 horas</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Iniciante ao Prático</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span class="text-slate-400">Presencial / Ao vivo</span>
+                </div>
+                <h3 class="mt-3 text-xl font-semibold text-white">
+                  Comandos Elétricos e Diagramas Industriais
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  Leitura e interpretação de esquemas multifilares, partidas diretas, reversão,
+                  estrela-triângulo, dimensionamento de contatores, relés térmicos e montagem em painel.
+                </p>
+                <ul class="mt-5 space-y-2 border-t border-slate-800/80 pt-4 text-xs text-slate-300">
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyanElectric-400"></i>
+                    <span>Leitura técnica de projetos NBR 5410 e identificação de cabos</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyanElectric-400"></i>
+                    <span>Testes de continuidade, isolação e comissionamento seguro</span>
+                  </li>
+                </ul>
+                <div class="mt-6 flex items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    data-course-title="Comandos Elétricos e Diagramas Industriais"
+                    class="course-enroll-btn inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-cyanElectric-500 px-4 py-2.5 text-sm font-semibold text-graphite-950 transition-colors hover:bg-cyanElectric-400 whitespace-nowrap"
+                  >
+                    <span>Quero me inscrever</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Curso 2 -->
+            <article class="reveal group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-graphite-850 transition-colors hover:border-cyanElectric-500/45">
+              <div class="relative h-52 overflow-hidden img-fallback">
+                <img
+                  src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80"
+                  alt="Workshop prático de programação de CLP e automação industrial em equipe"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-graphite-850/30 to-transparent"></div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-amberIndustrial-400 tabular-nums">
+                  <span>60 horas</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Intermediário</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span class="text-slate-400">Híbrido</span>
+                </div>
+                <h3 class="mt-3 text-xl font-semibold text-white">
+                  Programação de CLP do Zero ao Industrial
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  Lógica booleana aplicada, temporizadores, contadores, sinais analógicos 4–20 mA,
+                  malhas PID, telas de IHM e diagnóstico online em plantas automatizadas.
+                </p>
+                <ul class="mt-5 space-y-2 border-t border-slate-800/80 pt-4 text-xs text-slate-300">
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyanElectric-400"></i>
+                    <span>Ladder estruturado, blocos de função e integração com IHM</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyanElectric-400"></i>
+                    <span>Comunicação Modbus RTU, Profinet e backup de programas</span>
+                  </li>
+                </ul>
+                <div class="mt-6 flex items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    data-course-title="Programação de CLP do Zero ao Industrial"
+                    class="course-enroll-btn inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-cyanElectric-500 px-4 py-2.5 text-sm font-semibold text-graphite-950 transition-colors hover:bg-cyanElectric-400 whitespace-nowrap"
+                  >
+                    <span>Quero me inscrever</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Curso 3 -->
+            <article class="reveal group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-graphite-850 transition-colors hover:border-cyanElectric-500/45">
+              <div class="relative h-52 overflow-hidden img-fallback">
+                <img
+                  src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80"
+                  alt="Bancada de eletrônica industrial com instrumentos de teste e diagnóstico de placas"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-graphite-850/30 to-transparent"></div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-amberIndustrial-400 tabular-nums">
+                  <span>48 horas</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span>Prático em Bancada</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span class="text-slate-400">Presencial</span>
+                </div>
+                <h3 class="mt-3 text-xl font-semibold text-white">
+                  Eletrônica Aplicada e Diagnóstico de Placas
+                </h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+                  Uso profissional de multímetro True RMS, osciloscópio e fonte assimétrica para
+                  análise de fontes chaveadas, drivers IGBT, relés de estado sólido e placas de controle.
+                </p>
+                <ul class="mt-5 space-y-2 border-t border-slate-800/80 pt-4 text-xs text-slate-300">
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyanElectric-400"></i>
+                    <span>Mapeamento de trilhas, teste a frio e análise de ripple</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyanElectric-400"></i>
+                    <span>Soldagem SMD/THT com estação de ar quente e proteção ESD</span>
+                  </li>
+                </ul>
+                <div class="mt-6 flex items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    data-course-title="Eletrônica Aplicada e Diagnóstico de Placas"
+                    class="course-enroll-btn inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-cyanElectric-500 px-4 py-2.5 text-sm font-semibold text-graphite-950 transition-colors hover:bg-cyanElectric-400 whitespace-nowrap"
+                  >
+                    <span>Quero me inscrever</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 6. SEÇÃO DE CONTATO & FORMULÁRIO                                    -->
+      <!-- =================================================================== -->
+      <section id="contato" class="border-t border-slate-800/80 bg-graphite-850/45 py-20 lg:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+            <!-- Coluna Esquerda: Canais Diretos -->
+            <div class="reveal lg:col-span-5">
+              <p class="font-mono text-xs font-medium text-cyanElectric-400">Contato Direto</p>
+              <h2 class="text-balance mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Precisa de um projeto, manutenção ou treinamento para sua equipe?
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
+                Envie os detalhes da sua demanda pelo formulário ou fale diretamente pelos canais
+                abaixo. Retorno técnico ágil para orçamentos e diagnósticos.
+              </p>
+
+              <!-- Botões diretos: WhatsApp, E-mail, LinkedIn, GitHub -->
+              <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                <a
+                  id="link-whatsapp"
+                  href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20conversar%20sobre%20um%20projeto%20ou%20curso."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex min-h-[56px] items-center justify-between rounded-lg border border-slate-800 bg-graphite-850 px-5 py-3.5 text-slate-100 transition-colors hover:border-amberIndustrial-500/60"
+                >
+                  <span class="flex items-center gap-3.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-md bg-amberIndustrial-500/15 text-amberIndustrial-400">
+                      <i data-lucide="message-circle" class="h-4.5 w-4.5"></i>
+                    </span>
+                    <span class="flex flex-col">
+                      <span class="text-sm font-semibold">WhatsApp</span>
+                      <span class="font-mono text-xs text-slate-400 tabular-nums">+55 (11) 99999-9999</span>
+                    </span>
+                  </span>
+                  <i data-lucide="external-link" class="h-4 w-4 text-slate-500"></i>
+                </a>
+
+                <a
+                  id="link-email"
+                  href="mailto:contato@mendesengenharia.com.br"
+                  class="flex min-h-[56px] items-center justify-between rounded-lg border border-slate-800 bg-graphite-850 px-5 py-3.5 text-slate-100 transition-colors hover:border-cyanElectric-500/60"
+                >
+                  <span class="flex items-center gap-3.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-md bg-cyanElectric-500/15 text-cyanElectric-400">
+                      <i data-lucide="mail" class="h-4.5 w-4.5"></i>
+                    </span>
+                    <span class="flex flex-col">
+                      <span class="text-sm font-semibold">E-mail</span>
+                      <span class="font-mono text-xs text-slate-400">contato@mendesengenharia.com.br</span>
+                    </span>
+                  </span>
+                  <i data-lucide="arrow-up-right" class="h-4 w-4 text-slate-500"></i>
+                </a>
+
+                <a
+                  id="link-linkedin"
+                  href="https://www.linkedin.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex min-h-[56px] items-center justify-between rounded-lg border border-slate-800 bg-graphite-850 px-5 py-3.5 text-slate-100 transition-colors hover:border-cyanElectric-500/60"
+                >
+                  <span class="flex items-center gap-3.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-md bg-slate-800 text-slate-200">
+                      <i data-lucide="linkedin" class="h-4.5 w-4.5"></i>
+                    </span>
+                    <span class="flex flex-col">
+                      <span class="text-sm font-semibold">LinkedIn</span>
+                      <span class="font-mono text-xs text-slate-400">/in/rafael-mendes-eng</span>
+                    </span>
+                  </span>
+                  <i data-lucide="external-link" class="h-4 w-4 text-slate-500"></i>
+                </a>
+
+                <a
+                  id="link-github"
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex min-h-[56px] items-center justify-between rounded-lg border border-slate-800 bg-graphite-850 px-5 py-3.5 text-slate-100 transition-colors hover:border-cyanElectric-500/60"
+                >
+                  <span class="flex items-center gap-3.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-md bg-slate-800 text-slate-200">
+                      <i data-lucide="github" class="h-4.5 w-4.5"></i>
+                    </span>
+                    <span class="flex flex-col">
+                      <span class="text-sm font-semibold">GitHub</span>
+                      <span class="font-mono text-xs text-slate-400">@mendes-automacao</span>
+                    </span>
+                  </span>
+                  <i data-lucide="external-link" class="h-4 w-4 text-slate-500"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Formulário de Contato Visual com validação -->
+            <div class="reveal lg:col-span-7">
+              <form
+                id="contact-form"
+                novalidate
+                class="rounded-xl border border-slate-800 bg-graphite-850 p-6 sm:p-8"
+              >
+                <h3 class="text-lg font-semibold text-white">Solicitar orçamento ou informações</h3>
+                <p class="mt-1 text-sm text-slate-400">
+                  Preencha os campos abaixo. Você também pode abrir a mensagem pronta no WhatsApp.
+                </p>
+
+                <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="field-name" class="block text-xs font-medium text-slate-300">
+                      Nome completo
+                    </label>
+                    <input
+                      id="field-name"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="Ex.: Carlos Oliveira"
+                      class="mt-2 w-full rounded-lg border border-slate-700 bg-graphite-900 px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-cyanElectric-500 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="field-contact" class="block text-xs font-medium text-slate-300">
+                      E-mail ou WhatsApp
+                    </label>
+                    <input
+                      id="field-contact"
+                      name="contact"
+                      type="text"
+                      required
+                      placeholder="voce@empresa.com.br ou (11) 9..."
+                      class="mt-2 w-full rounded-lg border border-slate-700 bg-graphite-900 px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-cyanElectric-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <label for="field-subject" class="block text-xs font-medium text-slate-300">
+                    Área de interesse
+                  </label>
+                  <select
+                    id="field-subject"
+                    name="subject"
+                    class="mt-2 w-full rounded-lg border border-slate-700 bg-graphite-900 px-4 py-3 text-sm text-white transition-colors focus:border-cyanElectric-500 focus:outline-none"
+                  >
+                    <option value="Projeto Elétrico Industrial">Projeto Elétrico Industrial (QGBT / CCM / Diagramas)</option>
+                    <option value="Automação e CLP/IHM">Automação Industrial e Programação CLP/IHM</option>
+                    <option value="Reparo Eletrônico em Bancada">Eletrônica Industrial / Reparo de Placas e Inversores</option>
+                    <option value="Manutenção Elétrica Industrial">Manutenção Preventiva, Preditiva ou Corretiva</option>
+                    <option value="Inscrição: Comandos Elétricos e Diagramas Industriais">Curso: Comandos Elétricos e Diagramas Industriais</option>
+                    <option value="Inscrição: Programação de CLP do Zero ao Industrial">Curso: Programação de CLP do Zero ao Industrial</option>
+                    <option value="Inscrição: Eletrônica Aplicada e Diagnóstico de Placas">Curso: Eletrônica Aplicada e Diagnóstico de Placas</option>
+                    <option value="Treinamento In-Company">Treinamento In-Company para Equipe</option>
+                  </select>
+                </div>
+
+                <div class="mt-5">
+                  <label for="field-message" class="block text-xs font-medium text-slate-300">
+                    Descrição da necessidade
+                  </label>
+                  <textarea
+                    id="field-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Informe o tipo de máquina, tensão/potência, prazo estimado ou dúvida sobre o curso..."
+                    class="mt-2 w-full resize-y rounded-lg border border-slate-700 bg-graphite-900 px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-cyanElectric-500 focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <!-- Mensagem de feedback (validação ou envio) -->
+                <div
+                  id="form-feedback"
+                  role="status"
+                  aria-live="polite"
+                  class="mt-5 hidden rounded-lg border px-4 py-3 text-sm"
+                ></div>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    type="submit"
+                    class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-cyanElectric-500 px-6 py-3 text-sm font-semibold text-graphite-950 transition-colors hover:bg-cyanElectric-400 whitespace-nowrap"
+                  >
+                    <i data-lucide="send" class="h-4 w-4"></i>
+                    <span>Enviar mensagem</span>
+                  </button>
+                  <a
+                    id="send-via-whatsapp-btn"
+                    href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20ou%20informa%C3%A7%C3%B5es%20sobre%20cursos."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border border-slate-700 bg-graphite-900 px-5 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-amberIndustrial-500/70 hover:text-amberIndustrial-400 whitespace-nowrap"
+                  >
+                    <i data-lucide="message-circle" class="h-4 w-4"></i>
+                    <span>Enviar pelo WhatsApp</span>
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 7. RODAPÉ (FOOTER)                                                    -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-slate-800 bg-graphite-950 py-10">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div>
+          <a href="#inicio" class="text-base font-bold tracking-tight text-white">
+            Santos<span class="text-cyanElectric-400">.</span>Eng
+          </a>
+          <p class="mt-1 text-xs text-slate-500">
+            Elétrica Industrial · Eletrônica · Automação (CLP/IHM) · Manutenção
+          </p>
+        </div>
+
+        <nav aria-label="Links do rodapé" class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-slate-400">
+          <a href="#inicio" class="hover:text-white transition-colors">Início</a>
+          <a href="#especialidades" class="hover:text-white transition-colors">Especialidades</a>
+          <a href="#projetos" class="hover:text-white transition-colors">Projetos</a>
+          <a href="#cursos" class="hover:text-white transition-colors">Cursos</a>
+          <a href="#contato" class="hover:text-white transition-colors">Contato</a>
+        </nav>
+
+        <p class="font-mono text-xs text-slate-500 tabular-nums">
+          © <span id="current-year">2026</span> Mendes Engenharia
+        </p>
+      </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 8. MODAL DE DETALHES DO PROJETO (acessível via teclado / ESC)         -->
+    <!-- ===================================================================== -->
+    <div
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-graphite-950/85 p-4 opacity-0 backdrop-blur-sm pointer-events-none"
+    >
+      <div
+        class="modal-panel relative max-h-[90vh] w-full max-w-3xl translate-y-4 scale-95 overflow-y-auto rounded-xl border border-slate-700/80 bg-graphite-850 opacity-0 shadow-2xl"
+      >
+        <!-- Botão fechar -->
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Fechar detalhes do projeto"
+          class="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-graphite-900/90 text-slate-200 transition-colors hover:border-cyanElectric-500 hover:text-white"
+        >
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+
+        <!-- Imagem do projeto -->
+        <div class="relative h-60 w-full overflow-hidden sm:h-72 img-fallback">
+          <img
+            id="modal-image"
+            src=""
+            alt=""
+            referrerpolicy="no-referrer"
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-graphite-850/35 to-transparent"></div>
+        </div>
+
+        <!-- Corpo do Modal -->
+        <div class="p-6 sm:p-8">
+          <div id="modal-meta" class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-cyanElectric-400 tabular-nums"></div>
+          <h3 id="modal-title" class="text-balance mt-2 text-2xl font-bold text-white sm:text-3xl"></h3>
+          <p id="modal-description" class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base"></p>
+
+          <div class="mt-7 grid gap-6 border-t border-slate-800 pt-6 sm:grid-cols-2">
+            <div>
+              <h4 class="font-mono text-xs font-semibold text-amberIndustrial-400">
+                Equipamentos &amp; Tecnologias
+              </h4>
+              <ul id="modal-equipment" class="mt-3 space-y-2 text-sm text-slate-300"></ul>
+            </div>
+
+            <div>
+              <h4 class="font-mono text-xs font-semibold text-cyanElectric-400">
+                Resultados Alcançados
+              </h4>
+              <ul id="modal-results" class="mt-3 space-y-2 text-sm text-slate-300"></ul>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6">
+            <div id="modal-tags" class="flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-slate-400"></div>
+            <a
+              id="modal-whatsapp-cta"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-cyanElectric-500 px-5 py-2.5 text-sm font-semibold text-graphite-950 transition-colors hover:bg-cyanElectric-400 whitespace-nowrap"
+            >
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              <span>Solicitar projeto similar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 9. JAVASCRIPT PURO (Filtros, Modal, Menu, Formulário, Scroll Reveal)  -->
+    <!-- ===================================================================== -->
+    <script>
+      // -----------------------------------------------------------------------
+      // CONFIG — Centralize seus dados de contato aqui
+      // -----------------------------------------------------------------------
+      const CONFIG = {
+        whatsappNumber: '5511999999999', // DDI + DDD + Número (somente dígitos)
+        email: 'contato@mendesengenharia.com.br',
+        brandName: 'Mendes Engenharia',
+      };
+
+      // -----------------------------------------------------------------------
+      // DADOS DO PORTFÓLIO — COMO ADICIONAR UM NOVO PROJETO:
+      // Basta copiar um dos objetos { ... } abaixo, colar no final do array
+      // PROJECTS (antes do "];") e atualizar os campos.
+      // Categorias aceitas pelo filtro:
+      //   'Elétrica Industrial' | 'Eletrônica' | 'CLP & Automação' | 'Manutenção'
+      // -----------------------------------------------------------------------
+      const PROJECTS = [
+        {
+          id: 'proj-qgbt-1200a',
+          category: 'Elétrica Industrial',
+          year: '2026',
+          client: 'Metalúrgica Vale do Aço',
+          title: 'Painel QGBT 1200A e CCM Automatizado',
+          summary:
+            'Projeto elétrico completo, montagem de barramento de cobre e comissionamento de centro de controle de motores com seletividade de proteção.',
+          image:
+            'https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1200&q=80',
+          imageAlt: 'Painéis e infraestrutura de controle elétrico em planta industrial',
+          tags: ['QGBT 1200A', 'EPLAN P8', 'NR-10', 'NBR 5410'],
+          description:
+            'Substituição do quadro geral de baixa tensão obsoleto de uma planta metalúrgica sem interrupção prolongada da produção. O projeto incluiu estudo de curto-circuito, cálculo de arco elétrico, organização de barramentos dimensionados para 380V trifásico, sinalização de portas e documentação as-built entregue em EPLAN.',
+          equipment: [
+            'Disjuntor Caixa Aberta 1200A com unidade eletrônica',
+            'Barramentos de cobre eletrolítico isolados com termocontrátil',
+            'Multimedidor de grandezas elétricas com saída Modbus',
+            'Sistema de bloqueio e etiquetagem LOTO conforme NR-10',
+          ],
+          results: [
+            'Redução de 40% no aquecimento dos pontos de conexão principais',
+            'Adequação integral da subestação às exigências de segurança NR-10',
+            'Leitura centralizada de fator de potência e demanda em tempo real',
+          ],
+        },
+        {
+          id: 'proj-retrofit-clp',
+          category: 'CLP & Automação',
+          year: '2026',
+          client: 'Alimentos Serra Sul',
+          title: 'Retrofit de Esteira com CLP S7-1200 e IHM',
+          summary:
+            'Migração de comando a relés antigos para automação com CLP, tela touchscreen e controle de velocidade sincronizado via inversor.',
+          image:
+            'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+          imageAlt: 'Equipamento industrial automatizado com sensores e esteira controlada por CLP',
+          tags: ['CLP S7-1200', 'IHM 7"', 'Profinet', 'NR-12'],
+          description:
+            'A linha de transporte e embalagem apresentava travamentos frequentes e dificuldade de diagnóstico pelo time interno. Foi projetado um novo quadro de automação com relé de segurança NR-12, programação estruturada em Ladder e telas de alarmes e receitas na IHM.',
+          equipment: [
+            'CLP Siemens S7-1200 CPU 1214C DC/DC/DC',
+            'IHM KTP700 Basic Color em rede Profinet',
+            'Inversores de frequência WEG CFW500 (3 eixos)',
+            'Sensores fotoelétricos difusos e cortina de luz de segurança',
+          ],
+          results: [
+            'Aumento de 18% na cadência média da linha de envase',
+            'Tempo médio de diagnóstico de falhas reduzido de 45 min para 4 min',
+            'Interface intuitiva com histórico de alarmes por turno',
+          ],
+        },
+        {
+          id: 'proj-reparo-inversor',
+          category: 'Eletrônica',
+          year: '2025',
+          client: 'Plásticos Paulista Ltda.',
+          title: 'Reparo de Inversor de Frequência 75 cv',
+          summary:
+            'Diagnóstico avançado em bancada com osciloscópio, troca de módulo IGBT, recuperação do circuito driver e teste dinâmico sob carga.',
+          image:
+            'https://images.unsplash.com/photo-1562408590-e32931084e23?auto=format&fit=crop&w=1200&q=80',
+          imageAlt: 'Placa eletrônica de potência em análise técnica de bancada',
+          tags: ['Inversor 75 cv', 'IGBT', 'Osciloscópio', 'Driver Gate'],
+          description:
+            'Inversor responsável pelo acionamento da extrusora principal entrou em curto no barramento CC após surto na rede. Em vez da substituição total do equipamento, foi feita engenharia reversa da etapa de potência, substituição de componentes danificados, envernizamento conformal e ensaio de partida e rampa.',
+          equipment: [
+            'Módulo retificador e IGBT de alta corrente 380V',
+            'Capacitores eletrolíticos de barramento CC de baixa ESR',
+            'Optoacopladores e resistores de gate da placa driver',
+            'Osciloscópio digital 100 MHz e fonte simétrica de bancada',
+          ],
+          results: [
+            'Economia de 68% em comparação à compra de um inversor novo',
+            'Retorno operacional em 72 horas evitando parada prolongada da extrusora',
+            'Garantia técnica com relatório de formas de onda pós-reparo',
+          ],
+        },
+        {
+          id: 'proj-termografia-subestacao',
+          category: 'Manutenção',
+          year: '2025',
+          client: 'Centro Logístico Bandeirantes',
+          title: 'Plano Preditivo e Termografia em Subestação',
+          summary:
+            'Inspeção termográfica sob carga em transformadores, painéis de distribuição e bancos de capacitores com emissão de plano corretivo priorizado.',
+          image:
+            'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80',
+          imageAlt: 'Inspeção de manutenção elétrica industrial em subestação e planta fabril',
+          tags: ['Termografia', 'Preditiva', 'Banco Capacitores', 'Laudo'],
+          description:
+            'Mapeamento de pontos quentes em 14 quadros gerais e na cabine primária durante pico de operação logística. Identificou-se desequilíbrio severo de fases, conexões frouxas em bornes de alta corrente e células capacitivas degradadas, executando o reaperto torquado e balanceamento na janela programada.',
+          equipment: [
+            'Câmera termográfica industrial com resolução radiométrica',
+            'Analisador de qualidade de energia classe A',
+            'Torquímetro isolado 1000V e alicate amperímetro True RMS',
+            'Megôhmetro digital para teste de resistência de isolação',
+          ],
+          results: [
+            'Eliminação de 9 pontos críticos acima de 85 °C antes de falha',
+            'Redução de multas de reativo com recuperação do fator de potência para 0,97',
+            'Cronograma semestral de manutenção preditiva implantado com a equipe local',
+          ],
+        },
+        {
+          id: 'proj-dosagem-modbus',
+          category: 'CLP & Automação',
+          year: '2025',
+          client: 'Química Horizonte',
+          title: 'Célula de Dosagem com Rede Modbus RTU',
+          summary:
+            'Automação de mistura com células de carga, leitura analógica estável e intertravamento completo de válvulas proporcionais.',
+          image:
+            'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80',
+          imageAlt: 'Estrutura industrial automatizada com válvulas e controle de processo',
+          tags: ['Modbus RTU', 'Célula de Carga', '4–20 mA', 'Receitas'],
+          description:
+            'Desenvolvimento de software para controle automático de formulação em 3 tanques de dosagem. A solução integra transmissores de peso via RS-485 Modbus RTU, rotina de corte fino para máxima repetibilidade e registro de lotes por receita diretamente na tela do operador.',
+          equipment: [
+            'CLP compacto com porta RS-485 isolada',
+            'Transmissores de pesagem industriais para células de carga',
+            'Válvulas pneumáticas atuadas por solenoides 24 Vcc',
+            'Fonte industrial redundante 24 Vcc / 10 A em trilho DIN',
+          ],
+          results: [
+            'Precisão de dosagem elevada para margem de erro inferior a ±0,5%',
+            'Redução de 12% no desperdício mensal de matéria-prima',
+            'Padronização completa das receitas com bloqueio por senha de nível',
+          ],
+        },
+        {
+          id: 'proj-fonte-ihm',
+          category: 'Eletrônica',
+          year: '2024',
+          client: 'Gráfica Expressa Brasil',
+          title: 'Recuperação de Fonte Chaveada e IHM Industrial',
+          summary:
+            'Reconstrução de estágio primário PWM de fonte 24V/20A e substituição de película touch e backlight de IHM dedicada de impressora offset.',
+          image:
+            'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1200&q=80',
+          imageAlt: 'Componentes eletrônicos SMD e circuito de fonte chaveada industrial',
+          tags: ['Fonte Chaveada', 'SMPS 24Vcc', 'IHM Touch', 'SMD'],
+          description:
+            'Uma impressora industrial importada estava parada por falha na alimentação de 24 Vcc e tela sem resposta ao toque. Realizou-se o reparo completo do primário chaveado com substituição de MOSFETs e controlador PWM, além da troca da matriz resistiva touch e revisão de conectores da IHM.',
+          equipment: [
+            'CI controlador PWM e MOSFETs de potência do estágio primário',
+            'Estação de solda e retrabalho por ar quente com manta ESD',
+            'Película touch resistiva industrial compatível',
+            'Carga eletrônica programável para teste contínuo de 8 horas',
+          ],
+          results: [
+            'Tensão de saída estabilizada com ripple abaixo de 60 mV sob carga nominal',
+            'Máquina importada reativada sem depender de prazo de 45 dias de importação',
+            'Documentação fotográfica e preventiva dos pontos de dissipação térmica',
+          ],
+        },
+      ];
+
+      // -----------------------------------------------------------------------
+      // Referências de DOM
+      // -----------------------------------------------------------------------
+      const projectsGrid = document.getElementById('projects-grid');
+      const projectsCount = document.getElementById('projects-count');
+      const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+      const modal = document.getElementById('project-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      const fieldSubject = document.getElementById('field-subject');
+      const sendViaWhatsappBtn = document.getElementById('send-via-whatsapp-btn');
+
+      let activeFilter = 'Todos';
+      let lastFocusedElement = null;
+
+      // Utilitário para construir URL do WhatsApp
+      function buildWhatsAppUrl(message) {
+        return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      }
+
+      // Escapa caracteres especiais para segurança ao inserir texto no HTML
+      function escapeHtml(value) {
+        const div = document.createElement('div');
+        div.textContent = String(value ?? '');
+        return div.innerHTML;
+      }
+
+      // Atualiza ícones do Lucide após renderizações dinâmicas
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Renderiza cards de projetos com base no filtro selecionado
+      function renderProjects(category) {
+        activeFilter = category;
+        const filtered =
+          category === 'Todos'
+            ? PROJECTS
+            : PROJECTS.filter((project) => project.category === category);
+
+        if (projectsCount) {
+          projectsCount.textContent =
+            filtered.length === 1
+              ? 'Exibindo 1 projeto'
+              : `Exibindo ${filtered.length} projetos`;
+        }
+
+        if (!projectsGrid) return;
+
+        if (filtered.length === 0) {
+          projectsGrid.innerHTML = `
+            <div class="col-span-full rounded-xl border border-slate-800 bg-graphite-850 p-10 text-center">
+              <p class="text-sm text-slate-300">Nenhum projeto encontrado nesta categoria no momento.</p>
+            </div>
+          `;
+          return;
+        }
+
+        projectsGrid.innerHTML = filtered
+          .map((project) => {
+            const tagsLine = project.tags
+              .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+              .join('<span aria-hidden="true" class="text-slate-600">·</span>');
+
+            return `
+              <article class="project-card flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-graphite-850">
+                <div class="relative h-48 overflow-hidden img-fallback">
+                  <img
+                    src="${escapeHtml(project.image)}"
+                    alt="${escapeHtml(project.imageAlt)}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover transition-transform duration-300 ease-out hover:scale-105"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-graphite-850 via-transparent to-transparent"></div>
+                </div>
+                <div class="flex flex-1 flex-col p-5 sm:p-6">
+                  <div class="flex items-center gap-2 font-mono text-xs text-slate-400 tabular-nums">
+                    <span class="text-cyanElectric-400">${escapeHtml(project.category)}</span>
+                    <span aria-hidden="true" class="text-slate-600">·</span>
+                    <span>${escapeHtml(project.year)}</span>
+                  </div>
+                  <h3 class="mt-2.5 text-lg font-semibold leading-snug text-white">
+                    ${escapeHtml(project.title)}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                    ${escapeHtml(project.summary)}
+                  </p>
+                  <div class="mt-4 flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-slate-400">
+                    ${tagsLine}
+                  </div>
+                  <div class="mt-auto pt-5">
+                    <button
+                      type="button"
+                      data-project-id="${escapeHtml(project.id)}"
+                      class="open-modal-btn inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-slate-700 bg-graphite-900 px-4 py-2 text-sm font-semibold text-slate-100 transition-colors hover:border-cyanElectric-500 hover:text-cyanElectric-400"
+                    >
+                      <span>Ver Detalhes</span>
+                      <i data-lucide="maximize-2" class="h-4 w-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Vincula evento de abrir modal em cada card renderizado
+        projectsGrid.querySelectorAll('.open-modal-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openProjectModal(btn.getAttribute('data-project-id'), btn));
+        });
+
+        refreshIcons();
+      }
+
+      // Atualiza visual dos botões de filtro
+      function updateFilterButtons(selectedCategory) {
+        filterButtons.forEach((btn) => {
+          const isActive = btn.getAttribute('data-filter') === selectedCategory;
+          btn.setAttribute('aria-selected', String(isActive));
+          if (isActive) {
+            btn.className =
+              'filter-btn min-h-[40px] rounded-lg border border-cyanElectric-500 bg-cyanElectric-500 px-4 py-2 text-xs font-semibold text-graphite-950 transition-colors whitespace-nowrap sm:text-sm';
+          } else {
+            btn.className =
+              'filter-btn min-h-[40px] rounded-lg border border-slate-700 bg-graphite-850 px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-cyanElectric-500/60 hover:text-white whitespace-nowrap sm:text-sm';
+          }
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const category = btn.getAttribute('data-filter') || 'Todos';
+          updateFilterButtons(category);
+          renderProjects(category);
+        });
+      });
+
+      // Links dos cards de Especialidades pulam direto para o portfólio já filtrado
+      document.querySelectorAll('[data-jump-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetCategory = btn.getAttribute('data-jump-filter') || 'Todos';
+          updateFilterButtons(targetCategory);
+          renderProjects(targetCategory);
+          document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // Modal de Detalhes do Projeto
+      // -----------------------------------------------------------------------
+      function openProjectModal(projectId, triggerEl) {
+        const project = PROJECTS.find((item) => item.id === projectId);
+        if (!project || !modal) return;
+
+        lastFocusedElement = triggerEl || document.activeElement;
+
+        const imgEl = document.getElementById('modal-image');
+        if (imgEl) {
+          imgEl.style.display = 'block';
+          imgEl.src = project.image;
+          imgEl.alt = project.imageAlt;
+          imgEl.onerror = function () {
+            this.style.display = 'none';
+          };
+        }
+
+        document.getElementById('modal-meta').innerHTML = `
+          <span>${escapeHtml(project.category)}</span>
+          <span aria-hidden="true" class="text-slate-600">·</span>
+          <span class="text-slate-300">${escapeHtml(project.client)}</span>
+          <span aria-hidden="true" class="text-slate-600">·</span>
+          <span class="text-slate-400">${escapeHtml(project.year)}</span>
+        `;
+
+        document.getElementById('modal-title').textContent = project.title;
+        document.getElementById('modal-description').textContent = project.description;
+
+        document.getElementById('modal-equipment').innerHTML = project.equipment
+          .map(
+            (item) => `
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="cpu" class="mt-0.5 h-4 w-4 shrink-0 text-amberIndustrial-400"></i>
+                <span>${escapeHtml(item)}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        document.getElementById('modal-results').innerHTML = project.results
+          .map(
+            (item) => `
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-cyanElectric-400"></i>
+                <span>${escapeHtml(item)}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        document.getElementById('modal-tags').innerHTML = project.tags
+          .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+          .join('<span aria-hidden="true" class="text-slate-600">·</span>');
+
+        const whatsappCta = document.getElementById('modal-whatsapp-cta');
+        if (whatsappCta) {
+          whatsappCta.href = buildWhatsAppUrl(
+            `Olá! Vi o projeto "${project.title}" no seu portfólio e gostaria de solicitar uma avaliação similar.`
+          );
+        }
+
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        refreshIcons();
+        modalCloseBtn?.focus();
+      }
+
+      function closeProjectModal() {
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      modalCloseBtn?.addEventListener('click', closeProjectModal);
+      modal?.addEventListener('click', (event) => {
+        if (event.target === modal) closeProjectModal();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeProjectModal();
+          setMobileMenuOpen(false);
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // Inscrição nos Cursos -> pré-preenche formulário e rola suave
+      // -----------------------------------------------------------------------
+      document.querySelectorAll('.course-enroll-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const courseTitle = btn.getAttribute('data-course-title') || '';
+          const targetOption = `Inscrição: ${courseTitle}`;
+          if (fieldSubject) {
+            const exists = Array.from(fieldSubject.options).some(
+              (opt) => opt.value === targetOption
+            );
+            if (exists) {
+              fieldSubject.value = targetOption;
+            }
+          }
+          const msgField = document.getElementById('field-message');
+          if (msgField && !msgField.value.trim()) {
+            msgField.value = `Olá! Tenho interesse na próxima turma do curso "${courseTitle}". Pode me informar datas, valores e formato?`;
+          }
+          syncWhatsAppLink();
+          document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => document.getElementById('field-name')?.focus(), 450);
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // Menu Mobile
+      // -----------------------------------------------------------------------
+      function setMobileMenuOpen(isOpen) {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuIconOpen?.classList.toggle('hidden', isOpen);
+        menuIconClose?.classList.toggle('hidden', !isOpen);
+      }
+
+      mobileMenuBtn?.addEventListener('click', () => {
+        const isCurrentlyOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        setMobileMenuOpen(!isCurrentlyOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+
+      // -----------------------------------------------------------------------
+      // Validação e feedback do Formulário de Contato
+      // -----------------------------------------------------------------------
+      function showFormFeedback(type, message) {
+        if (!formFeedback) return;
+        formFeedback.classList.remove(
+          'hidden',
+          'border-cyanElectric-500/50',
+          'bg-cyanElectric-500/10',
+          'text-cyanElectric-300',
+          'border-amberIndustrial-500/50',
+          'bg-amberIndustrial-500/10',
+          'text-amberIndustrial-300'
+        );
+        if (type === 'success') {
+          formFeedback.classList.add(
+            'border-cyanElectric-500/50',
+            'bg-cyanElectric-500/10',
+            'text-cyanElectric-300'
+          );
+        } else {
+          formFeedback.classList.add(
+            'border-amberIndustrial-500/50',
+            'bg-amberIndustrial-500/10',
+            'text-amberIndustrial-300'
+          );
+        }
+        formFeedback.textContent = message;
+      }
+
+      function validateForm() {
+        const name = document.getElementById('field-name')?.value.trim() || '';
+        const contact = document.getElementById('field-contact')?.value.trim() || '';
+        const subject = fieldSubject?.value || '';
+        const message = document.getElementById('field-message')?.value.trim() || '';
+
+        if (name.length < 2) {
+          showFormFeedback('error', 'Informe seu nome completo para enviarmos o retorno.');
+          document.getElementById('field-name')?.focus();
+          return null;
+        }
+        if (contact.length < 6) {
+          showFormFeedback('error', 'Informe um e-mail válido ou número de WhatsApp com DDD.');
+          document.getElementById('field-contact')?.focus();
+          return null;
+        }
+        if (message.length < 10) {
+          showFormFeedback('error', 'Descreva brevemente seu projeto, manutenção ou dúvida sobre o curso.');
+          document.getElementById('field-message')?.focus();
+          return null;
+        }
+        return { name, contact, subject, message };
+      }
+
+      contactForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const data = validateForm();
+        if (!data) return;
+
+        showFormFeedback(
+          'success',
+          `Obrigado, ${data.name}! Sua solicitação sobre "${data.subject}" foi validada. Para atendimento imediato, use também o botão "Enviar pelo WhatsApp" abaixo.`
+        );
+        contactForm.reset();
+      });
+
+      function syncWhatsAppLink() {
+        if (!sendViaWhatsappBtn) return;
+        const name = document.getElementById('field-name')?.value.trim() || '';
+        const contact = document.getElementById('field-contact')?.value.trim() || '';
+        const subject = fieldSubject?.value || 'Orçamento / Informações';
+        const message = document.getElementById('field-message')?.value.trim() || '';
+
+        const parts = ['Olá!'];
+        if (name) parts.push(`Meu nome é ${name}.`);
+        parts.push(`Assunto: ${subject}.`);
+        if (contact) parts.push(`Contato: ${contact}.`);
+        if (message) parts.push(`\nMensagem: ${message}`);
+
+        sendViaWhatsappBtn.href = buildWhatsAppUrl(parts.join(' '));
+      }
+
+      ['field-name', 'field-contact', 'field-subject', 'field-message'].forEach((id) => {
+        const el = document.getElementById(id);
+        el?.addEventListener('input', syncWhatsAppLink);
+        el?.addEventListener('change', syncWhatsAppLink);
+      });
+      syncWhatsAppLink();
+
+      // -----------------------------------------------------------------------
+      // Scroll Reveal (IntersectionObserver) & Active Nav Scroll Spy
+      // -----------------------------------------------------------------------
+      function initScrollReveal() {
+        const elements = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          elements.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        elements.forEach((el) => observer.observe(el));
+      }
+
+      function initScrollSpy() {
+        const sections = document.querySelectorAll('main section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        if (!sections.length || !navLinks.length) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach((link) => {
+                  link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+                });
+              }
+            });
+          },
+          { rootMargin: '-40% 0px -50% 0px' }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      // -----------------------------------------------------------------------
+      // Inicialização
+      // -----------------------------------------------------------------------
+      document.addEventListener('DOMContentLoaded', () => {
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        renderProjects('Todos');
+        initScrollReveal();
+        initScrollSpy();
+        refreshIcons();
+      });
+    </script>
+  </body>
+</html>
